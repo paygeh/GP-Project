@@ -1,19 +1,15 @@
 // Prisma schema for the hairstylist booking site.
-//
-// DEV uses SQLite (zero setup). To deploy on PostgreSQL (Neon + Vercel):
-//   1. Change `provider` below to "postgresql".
-//   2. Set DATABASE_URL to your Neon connection string.
-//   3. Run `npx prisma migrate deploy` (or `migrate dev` locally).
-// The models below are written portably (no provider-specific types / enums),
-// so the switch needs no other changes.
+// Database: PostgreSQL on Neon. DATABASE_URL is the pooled connection (runtime);
+// DATABASE_URL_UNPOOLED is the direct connection (used for migrations / db push).
 
 generator client {
   provider = "prisma-client-js"
 }
 
 datasource db {
-  provider = "sqlite"
-  url      = env("DATABASE_URL")
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DATABASE_URL_UNPOOLED")
 }
 
 /// A bookable service (cut, color, etc.). Price stored in cents to avoid floats.

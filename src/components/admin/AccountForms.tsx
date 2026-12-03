@@ -6,6 +6,7 @@ import {
   updateAdminPasswordAction,
   type AccountState,
 } from "@/app/admin/(panel)/account/actions";
+import { PasswordInput } from "@/components/admin/PasswordInput";
 
 const field =
   "w-full rounded-lg border border-border bg-paper px-3 py-2 text-sm text-ink outline-none transition focus:border-brand";
@@ -62,12 +63,12 @@ export function AccountForms({ currentEmail }: { currentEmail: string }) {
           </label>
           <label className="block">
             <span className={label}>Current password</span>
-            <input
+            <PasswordInput
               name="currentPassword"
-              type="password"
               required
               autoComplete="current-password"
-              className={`mt-1 ${field}`}
+              wrapperClassName="mt-1"
+              inputClassName={field}
             />
           </label>
           <button
@@ -92,32 +93,32 @@ export function AccountForms({ currentEmail }: { currentEmail: string }) {
           <Banner state={pwState} />
           <label className="block">
             <span className={label}>Current password</span>
-            <input
+            <PasswordInput
               name="currentPassword"
-              type="password"
               required
               autoComplete="current-password"
-              className={`mt-1 ${field}`}
+              wrapperClassName="mt-1"
+              inputClassName={field}
             />
           </label>
           <label className="block">
             <span className={label}>New password</span>
-            <input
+            <PasswordInput
               name="newPassword"
-              type="password"
               required
               autoComplete="new-password"
-              className={`mt-1 ${field}`}
+              wrapperClassName="mt-1"
+              inputClassName={field}
             />
           </label>
           <label className="block">
             <span className={label}>Confirm new password</span>
-            <input
+            <PasswordInput
               name="confirmPassword"
-              type="password"
               required
               autoComplete="new-password"
-              className={`mt-1 ${field}`}
+              wrapperClassName="mt-1"
+              inputClassName={field}
             />
           </label>
           <button
