@@ -134,50 +134,6 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* ───────────── How it works ───────────── */}
-      <section className="plum-gradient relative overflow-hidden py-20 text-paper sm:py-28">
-        <div className="pointer-events-none absolute -left-10 top-10 h-40 w-40 rotate-45 bg-gold/10" />
-        <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
-          <p className="eyebrow text-gold">Simple by design</p>
-          <h2 className="mt-3 max-w-xl font-display text-4xl sm:text-5xl">
-            Requesting, made easy
-          </h2>
-          <div className="mt-14 grid gap-10 md:grid-cols-3">
-            {[
-              {
-                n: "01",
-                t: "Choose your service",
-                d: "Pick from the menu — each shows the time it takes and the price.",
-              },
-              {
-                n: "02",
-                t: "Request a time",
-                d: "See real openings on your chosen day and request the one you want.",
-              },
-              {
-                n: "03",
-                t: "Lizzy confirms",
-                d: "She'll reach out to confirm your appointment — personal and simple.",
-              },
-            ].map((step) => (
-              <div key={step.n}>
-                <span className="font-serif text-5xl font-bold text-gold/70">
-                  {step.n}
-                </span>
-                <h3 className="mt-4 font-display text-2xl">{step.t}</h3>
-                <p className="mt-2 text-paper/70">{step.d}</p>
-              </div>
-            ))}
-          </div>
-          <Link
-            href="/book"
-            className="mt-14 inline-flex rounded-full bg-gold px-8 py-4 text-sm font-semibold text-plum transition hover:bg-gold-200"
-          >
-            Request an appointment
-          </Link>
-        </div>
-      </section>
-
       <SiteFooter businessName={settings.businessName} />
     </main>
   );

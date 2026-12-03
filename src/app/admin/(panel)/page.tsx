@@ -1,12 +1,16 @@
 import Link from "next/link";
 import { prisma } from "@/lib/db";
 import { updateBookingStatusAction } from "@/app/admin/actions";
+import { purgeOldBookings } from "@/lib/cleanup";
 import { formatTime, formatDateShort, formatPrice } from "@/lib/format";
 import { CalendarIcon, ClockIcon } from "@/components/icons";
 
 export const metadata = { title: "Dashboard · Admin" };
 
 export default async function AdminDashboard() {
+  // Auto-remove bookings older than 10 days (past, cancelled, or declined).
+  await purgeOldBookings();
+
   const now = new Date();
   const todayStart = new Date(now);
   todayStart.setHours(0, 0, 0, 0);
