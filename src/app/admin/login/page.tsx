@@ -1,15 +1,24 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState } from "react";
+import { useActionState, useEffect } from "react";
+import { useRouter } from "next/navigation";
 import { loginAction, type LoginState } from "./actions";
 import { PasswordInput } from "@/components/admin/PasswordInput";
 
 export default function AdminLoginPage() {
+  const router = useRouter();
   const [state, action, pending] = useActionState<LoginState, FormData>(
     loginAction,
     {},
   );
+
+  useEffect(() => {
+    if (state.success) {
+      router.push("/admin");
+      router.refresh();
+    }
+  }, [state.success, router]);
 
   return (
     <main className="plum-gradient flex min-h-screen items-center justify-center px-5 py-16 text-paper">
@@ -54,7 +63,7 @@ export default function AdminLoginPage() {
             disabled={pending}
             className="mt-6 w-full rounded-full bg-gold py-3 text-sm font-semibold text-plum transition hover:bg-gold-200 disabled:opacity-60"
           >
-            {pending ? "Signing in…" : "Sign in"}
+            {pending || state.success ? "Signing in…" : "Sign in"}
           </button>
         </form>
 

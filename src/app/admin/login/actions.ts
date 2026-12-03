@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import { createSession, destroySession } from "@/lib/session";
 import { getAdminUser } from "@/lib/admin";
 
-export type LoginState = { error?: string };
+export type LoginState = { error?: string; success?: boolean };
 
 export async function loginAction(
   _prev: LoginState,
@@ -27,8 +27,10 @@ export async function loginAction(
     return { error: "Invalid email or password." };
   }
 
+  // Set the session cookie and let the client navigate. (Redirecting from the
+  // action can drop the just-set cookie on some hosts, bouncing back to login.)
   await createSession(admin.email);
-  redirect("/admin");
+  return { success: true };
 }
 
 export async function logoutAction(): Promise<void> {
